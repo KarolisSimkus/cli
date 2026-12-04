@@ -1,0 +1,33 @@
+
+--- stderr ---
+Error while loading plugin "pytest11".
+.venv/lib/python3.14/site-packages/pytest_httpbin/plugin.py:2: in <module>
+    from httpbin import app as httpbin_app
+.venv/lib/python3.14/site-packages/httpbin/__init__.py:3: in <module>
+    from .core import *
+.venv/lib/python3.14/site-packages/httpbin/core.py:38: in <module>
+    from . import filters
+.venv/lib/python3.14/site-packages/httpbin/filters.py:23: in <module>
+    app = Flask(__name__)
+          ^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/flask/app.py:505: in __init__
+    self.add_url_rule(
+.venv/lib/python3.14/site-packages/flask/scaffold.py:50: in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/flask/app.py:1080: in add_url_rule
+    self.url_map.add(rule)
+.venv/lib/python3.14/site-packages/werkzeug/routing.py:1541: in add
+    rule.bind(self)
+.venv/lib/python3.14/site-packages/werkzeug/routing.py:800: in bind
+    self.compile()
+.venv/lib/python3.14/site-packages/werkzeug/routing.py:880: in compile
+    self._build = self._compile_builder(False).__get__(self, None)  # type: ignore
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/werkzeug/routing.py:1020: in _compile_builder
+    dom_parts = _parts(dom_ops)
+                ^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/werkzeug/routing.py:1010: in _parts
+    parts = parts or [ast.Str("")]
+                      ^^^^^^^
+E   AttributeError: module 'ast' has no attribute 'Str'
