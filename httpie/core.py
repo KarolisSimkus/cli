@@ -119,9 +119,9 @@ def _run_main_program(
 
 def _load_plugins_and_default_options(
     env: Environment,
-    args: List[str],
+    args,
     use_default_options: bool,
-) -> List[str]:
+):
     """Load installed plugins; prepend the config's default options to `args`."""
     plugin_manager.load_installed_plugins(env.config.plugins_dir)
 
