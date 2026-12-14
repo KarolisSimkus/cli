@@ -57,6 +57,14 @@ def strip_port(hostname: str) -> str:
     return hostname.split(':')[0]
 
 
+def is_session_ignored_header(name: str) -> bool:
+    """Headers with these prefixes (e.g. `Content-`, `If-`) are not stored in sessions."""
+    return any(
+        name.lower().startswith(prefix.lower())
+        for prefix in SESSION_IGNORED_HEADER_PREFIXES
+    )
+
+
 def materialize_cookie(cookie: Cookie) -> Dict[str, Any]:
     materialized_cookie = {
         option: getattr(cookie, option)
@@ -219,10 +227,7 @@ class Session(BaseConfigDict):
                 request_headers.remove_item(name, original_value)
                 continue
 
-            for prefix in SESSION_IGNORED_HEADER_PREFIXES:
-                if name.lower().startswith(prefix.lower()):
-                    break
-            else:
+            if not is_session_ignored_header(name):
                 new_headers.add(name, value)
 
         return new_headers
