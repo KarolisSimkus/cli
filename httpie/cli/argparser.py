@@ -294,6 +294,18 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
             return None
         return self._make_credentials(url.username, url.password or '')
 
+    def _auth_from_netrc(self, plugin):
+        """Credentials from .netrc when no auth was given, else the current auth."""
+        if (self.args.ignore_netrc
+                or self.args.auth is not None
+                or not plugin.netrc_parse):
+            return self.args.auth
+        # Only host needed, so it’s OK URL not finalized.
+        netrc_credentials = get_netrc_auth(self.args.url)
+        if not netrc_credentials:
+            return None
+        return self._make_credentials(*netrc_credentials)
+
     def _process_auth(self):
         # TODO: refactor & simplify this method.
         self.args.auth_plugin = None
@@ -309,13 +321,7 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
                 self.args.auth_type = default_auth_plugin.auth_type
             plugin = plugin_manager.get_auth_plugin(self.args.auth_type)()
 
-            if (not self.args.ignore_netrc
-                    and self.args.auth is None
-                    and plugin.netrc_parse):
-                # Only host needed, so it’s OK URL not finalized.
-                netrc_credentials = get_netrc_auth(self.args.url)
-                if netrc_credentials:
-                    self.args.auth = self._make_credentials(*netrc_credentials)
+            self.args.auth = self._auth_from_netrc(plugin)
 
             if plugin.auth_require and self.args.auth is None:
                 self.error('--auth required')
