@@ -1,0 +1,577 @@
+──────────────────────────────── 🐙 complexipy ─────────────────────────────────
+httpie/__main__.py
+    main 1  ✅  PASSED  
+
+httpie/adapters.py
+    HTTPieHTTPAdapter::build_response 0  ✅  PASSED  
+
+httpie/cli/argparser.py
+    BaseHTTPieArgumentParser::__init__ 0  ✅  PASSED  
+    HTTPieArgumentParser::__init__ 0  ✅  PASSED  
+    HTTPieArgumentParser::_body_from_file 0  ✅  PASSED  
+    HTTPieArgumentParser::_body_from_input 0  ✅  PASSED  
+    HTTPieArgumentParser::_make_credentials 0  ✅  PASSED  
+    HTTPieArgumentParser::_process_request_type 0  ✅  PASSED  
+    HTTPieArgumentParser::error 0  ✅  PASSED  
+    HTTPieHelpFormatter::__init__ 0  ✅  PASSED  
+    HTTPieHelpFormatter::_split_lines 0  ✅  PASSED  
+    HTTPieArgumentParser::_ensure_one_data_source 1  ✅  PASSED  
+    HTTPieArgumentParser::print_manual 1  ✅  PASSED  
+    HTTPieArgumentParser::_auth_from_url 2  ✅  PASSED  
+    HTTPieArgumentParser::_process_format_options 2  ✅  PASSED  
+    HTTPieArgumentParser::print_usage 2  ✅  PASSED  
+    HTTPieHelpFormatter::add_usage 2  ✅  PASSED  
+    BaseHTTPieArgumentParser::parse_args 3  ✅  PASSED  
+    HTTPieArgumentParser::_auth_from_netrc 3  ✅  PASSED  
+    HTTPieArgumentParser::_process_ssl_cert 3  ✅  PASSED  
+    HTTPieManagerArgumentParser::parse_known_args 4  ✅  PASSED  
+    BaseHTTPieArgumentParser::_print_message 5  ✅  PASSED  
+    HTTPieArgumentParser::_parse_credentials 6  ✅  PASSED  
+    HTTPieArgumentParser::_process_auth 6  ✅  PASSED  
+    HTTPieArgumentParser::_process_pretty_options 6  ✅  PASSED  
+    HTTPieArgumentParser::_configure_auth_plugin 7  ✅  PASSED  
+    HTTPieArgumentParser::_process_download_options 7  ✅  PASSED  
+    HTTPieArgumentParser::_apply_no_options 10  ✅  PASSED  
+    HTTPieArgumentParser::_process_url 11  ✅  PASSED  
+    HTTPieArgumentParser::parse_args 11  ✅  PASSED  
+    HTTPieArgumentParser::_process_output_options 13  ✅  PASSED  
+    HTTPieArgumentParser::_guess_method 15  ✅  PASSED  
+    HTTPieArgumentParser::_setup_standard_streams 15  ✅  PASSED  
+    HTTPieArgumentParser::_parse_items 19  ❌  FAILED  
+
+httpie/cli/argtypes.py
+    AuthCredentials::has_password 0  ✅  PASSED  
+    AuthCredentials::prompt_password 0  ✅  PASSED  
+    Escaped::__repr__ 0  ✅  PASSED  
+    KeyValueArg::__eq__ 0  ✅  PASSED  
+    KeyValueArg::__init__ 0  ✅  PASSED  
+    KeyValueArg::__repr__ 0  ✅  PASSED  
+    PromptMixin::_getpass 0  ✅  PASSED  
+    SSLCredentials::__init__ 0  ✅  PASSED  
+    SSLCredentials::prompt_password 0  ✅  PASSED  
+    SessionNameValidator::__init__ 0  ✅  PASSED  
+    AuthCredentialsArgType::__call__ 1  ✅  PASSED  
+    KeyValueArgType::__init__ 1  ✅  PASSED  
+    PromptMixin::_prompt_password 1  ✅  PASSED  
+    readable_file_arg 1  ✅  PASSED  
+    response_charset_type 1  ✅  PASSED  
+    response_mime_type 1  ✅  PASSED  
+    SessionNameValidator::__call__ 2  ✅  PASSED  
+    KeyValueArgType::tokenize 8  ✅  PASSED  
+    KeyValueArgType::__call__ 11  ✅  PASSED  
+    parse_format_options 20  ❌  FAILED  
+
+httpie/cli/definition.py
+    format_style_help 2  ✅  PASSED  
+    format_auth_help 3  ✅  PASSED  
+
+httpie/cli/dicts.py
+    HTTPHeadersDict::remove_item 1  ✅  PASSED  
+    HTTPHeadersDict::add 3  ✅  PASSED  
+    MultiValueOrderedDict::__setitem__ 4  ✅  PASSED  
+    MultiValueOrderedDict::items 5  ✅  PASSED  
+
+httpie/cli/nested_json/errors.py
+    NestedJSONSyntaxError::__init__ 0  ✅  PASSED  
+    NestedJSONSyntaxError::__str__ 1  ✅  PASSED  
+
+httpie/cli/nested_json/interpret.py
+    interpret_nested_json 1  ✅  PASSED  
+    unwrap_top_level_list_if_needed 3  ✅  PASSED  
+    wrap_with_dict 3  ✅  PASSED  
+    interpret 33  ❌  FAILED  
+
+httpie/cli/nested_json/parse.py
+    assert_cant_happen 0  ✅  PASSED  
+    check_escaped_int 3  ✅  PASSED  
+    tokenize 22  ❌  FAILED  
+    parse 27  ❌  FAILED  
+
+httpie/cli/nested_json/tokens.py
+    PathAction::to_string 0  ✅  PASSED  
+    Path::__init__ 1  ✅  PASSED  
+    TokenKind::to_name 4  ✅  PASSED  
+    Path::reconstruct 5  ✅  PASSED  
+
+httpie/cli/options.py
+    Argument::is_hidden 0  ✅  PASSED  
+    Argument::is_positional 0  ✅  PASSED  
+    Group::add_argument 0  ✅  PASSED  
+    ParserSpec::add_group 0  ✅  PASSED  
+    ParserSpec::serialize 0  ✅  PASSED  
+    drop_keys 0  ✅  PASSED  
+    parser_to_parser_spec 0  ✅  PASSED  
+    to_data 0  ✅  PASSED  
+    Group::finalize 1  ✅  PASSED  
+    Group::serialize 1  ✅  PASSED  
+    map_qualifiers 1  ✅  PASSED  
+    Argument::__getattr__ 2  ✅  PASSED  
+    Argument::post_init 2  ✅  PASSED  
+    ParserSpec::finalize 3  ✅  PASSED  
+    to_argparse 5  ✅  PASSED  
+    Argument::serialize 10  ✅  PASSED  
+
+httpie/cli/requestitems.py
+    process_data_embed_file_contents_arg 0  ✅  PASSED  
+    process_data_embed_raw_json_file_arg 0  ✅  PASSED  
+    process_data_item_arg 0  ✅  PASSED  
+    process_data_nested_json_embed_args 0  ✅  PASSED  
+    process_data_raw_json_embed_arg 0  ✅  PASSED  
+    process_embed_header_arg 0  ✅  PASSED  
+    process_embed_query_param_arg 0  ✅  PASSED  
+    process_query_param_arg 0  ✅  PASSED  
+    load_json 1  ✅  PASSED  
+    process_empty_header_arg 1  ✅  PASSED  
+    process_header_arg 1  ✅  PASSED  
+    RequestItems::__init__ 2  ✅  PASSED  
+    load_text_file 2  ✅  PASSED  
+    process_file_upload_arg 3  ✅  PASSED  
+    convert_json_value_to_form_if_needed 6  ✅  PASSED  
+    RequestItems::from_args 9  ✅  PASSED  
+
+httpie/cli/utils.py
+    LazyChoices::__call__ 0  ✅  PASSED  
+    LazyChoices::__contains__ 0  ✅  PASSED  
+    LazyChoices::__init__ 0  ✅  PASSED  
+    LazyChoices::help 0  ✅  PASSED  
+    Manual::__call__ 0  ✅  PASSED  
+    Manual::__init__ 0  ✅  PASSED  
+    LazyChoices::__iter__ 2  ✅  PASSED  
+    LazyChoices::help 2  ✅  PASSED  
+    LazyChoices::load 2  ✅  PASSED  
+
+httpie/client.py
+    dump_request 0  ✅  PASSED  
+    ensure_path_as_is 0  ✅  PASSED  
+    make_send_kwargs 1  ✅  PASSED  
+    max_headers 1  ✅  PASSED  
+    build_requests_session 2  ✅  PASSED  
+    json_dict_to_request_body 2  ✅  PASSED  
+    transform_headers 2  ✅  PASSED  
+    make_send_kwargs_mergeable_from_env 3  ✅  PASSED  
+    apply_missing_repeated_headers 5  ✅  PASSED  
+    finalize_headers 7  ✅  PASSED  
+    make_default_headers 9  ✅  PASSED  
+    make_request_kwargs 10  ✅  PASSED  
+    collect_messages 35  ❌  FAILED  
+
+httpie/compat.py
+    cached_property::__init__ 0  ✅  PASSED  
+    cached_property::func 0  ✅  PASSED  
+    cached_property::__get__ 1  ✅  PASSED  
+    cached_property::__set_name__ 2  ✅  PASSED  
+    find_entry_points 2  ✅  PASSED  
+    ensure_default_certs_loaded 3  ✅  PASSED  
+    get_dist_name 5  ✅  PASSED  
+
+httpie/config.py
+    BaseConfigDict::__init__ 0  ✅  PASSED  
+    BaseConfigDict::ensure_directory 0  ✅  PASSED  
+    BaseConfigDict::is_new 0  ✅  PASSED  
+    BaseConfigDict::post_process_data 0  ✅  PASSED  
+    BaseConfigDict::pre_process_data 0  ✅  PASSED  
+    BaseConfigDict::version 0  ✅  PASSED  
+    Config::__init__ 0  ✅  PASSED  
+    Config::_configured_path 0  ✅  PASSED  
+    Config::default_options 0  ✅  PASSED  
+    Config::developer_mode 0  ✅  PASSED  
+    Config::plugins_dir 0  ✅  PASSED  
+    Config::version_info_file 0  ✅  PASSED  
+    BaseConfigDict::load 1  ✅  PASSED  
+    get_default_config_dir 3  ✅  PASSED  
+    read_raw_config 3  ✅  PASSED  
+    BaseConfigDict::save 4  ✅  PASSED  
+
+httpie/context.py
+    Environment::__repr__ 0  ✅  PASSED  
+    Environment::__str__ 0  ✅  PASSED  
+    Environment::_make_rich_console 0  ✅  PASSED  
+    Environment::as_silent 0  ✅  PASSED  
+    Environment::rich_console 0  ✅  PASSED  
+    Environment::rich_error_console 0  ✅  PASSED  
+    Environment::apply_warnings_filter 1  ✅  PASSED  
+    Environment::devnull 1  ✅  PASSED  
+    Environment::log_error 3  ✅  PASSED  
+    Environment::config 6  ✅  PASSED  
+    Environment::__init__ 10  ✅  PASSED  
+
+httpie/cookies.py
+    HTTPieCookiePolicy::_is_local_host 1  ✅  PASSED  
+    HTTPieCookiePolicy::return_ok_secure 1  ✅  PASSED  
+
+httpie/core.py
+    main 0  ✅  PASSED  
+    print_debug_info 0  ✅  PASSED  
+    decode_raw_args 1  ✅  PASSED  
+    _exit_status_for_interruption 2  ✅  PASSED  
+    _load_plugins_and_default_options 2  ✅  PASSED  
+    _explain_connection_error 3  ✅  PASSED  
+    _log_generic_error 4  ✅  PASSED  
+    _run_main_program 12  ✅  PASSED  
+    raw_main 14  ✅  PASSED  
+    program 38  ❌  FAILED  
+
+httpie/downloads.py
+    DownloadStatus::__init__ 0  ✅  PASSED  
+    DownloadStatus::chunk_downloaded 0  ✅  PASSED  
+    DownloadStatus::has_finished 0  ✅  PASSED  
+    DownloadStatus::started 0  ✅  PASSED  
+    Downloader::__init__ 0  ✅  PASSED  
+    Downloader::chunk_downloaded 0  ✅  PASSED  
+    Downloader::failed 0  ✅  PASSED  
+    Downloader::finish 0  ✅  PASSED  
+    DownloadStatus::finished 1  ✅  PASSED  
+    DownloadStatus::terminate 1  ✅  PASSED  
+    Downloader::interrupted 1  ✅  PASSED  
+    trim_filename_if_needed 1  ✅  PASSED  
+    Downloader::_get_output_file_from_response 2  ✅  PASSED  
+    get_filename_max_length 2  ✅  PASSED  
+    DownloadStatus::time_spent 3  ✅  PASSED  
+    Downloader::pre_request 3  ✅  PASSED  
+    filename_from_content_disposition 3  ✅  PASSED  
+    trim_filename 4  ✅  PASSED  
+    DownloadStatus::start_display 5  ✅  PASSED  
+    get_unique_filename 5  ✅  PASSED  
+    parse_content_range 9  ✅  PASSED  
+    Downloader::start 10  ✅  PASSED  
+    filename_from_url 10  ✅  PASSED  
+
+httpie/encoding.py
+    smart_encode 0  ✅  PASSED  
+    smart_decode 1  ✅  PASSED  
+    detect_encoding 3  ✅  PASSED  
+
+httpie/internal/daemon_runner.py
+    _check_status 0  ✅  PASSED  
+    _parse_options 0  ✅  PASSED  
+    is_daemon_mode 0  ✅  PASSED  
+    run_daemon_task 0  ✅  PASSED  
+
+httpie/internal/daemons.py
+    _spawn_windows 0  ✅  PASSED  
+    _start_process 1  ✅  PASSED  
+    spawn_daemon 1  ✅  PASSED  
+    _spawn 2  ✅  PASSED  
+    _spawn_posix 6  ✅  PASSED  
+
+httpie/internal/update_warnings.py
+    _fetch_updates 0  ✅  PASSED  
+    _update_checker 0  ✅  PASSED  
+    _read_data_error_free 1  ✅  PASSED  
+    get_update_status 1  ✅  PASSED  
+    _get_suppress_context 2  ✅  PASSED  
+    fetch_updates 2  ✅  PASSED  
+    _get_update_status 3  ✅  PASSED  
+    maybe_fetch_updates 4  ✅  PASSED  
+    check_updates 5  ✅  PASSED  
+
+httpie/legacy/v3_1_0_session_cookie_format.py
+    post_process 2  ✅  PASSED  
+    pre_process 6  ✅  PASSED  
+    fix_layout 8  ✅  PASSED  
+
+httpie/legacy/v3_2_0_session_header_format.py
+    fix_layout 1  ✅  PASSED  
+    post_process 2  ✅  PASSED  
+    pre_process 5  ✅  PASSED  
+
+httpie/manager/__main__.py
+    program 1  ✅  PASSED  
+    main 3  ✅  PASSED  
+    is_http_command 4  ✅  PASSED  
+
+httpie/manager/cli.py
+    missing_subcommand 1  ✅  PASSED  
+    generate_subparsers 8  ✅  PASSED  
+
+httpie/manager/compat.py
+    PipError::__init__ 0  ✅  PASSED  
+    _run_pip_subprocess 2  ✅  PASSED  
+    run_pip 2  ✅  PASSED  
+    _discover_system_pip 5  ✅  PASSED  
+
+httpie/manager/core.py
+    dispatch_cli_task 1  ✅  PASSED  
+    program 3  ✅  PASSED  
+
+httpie/manager/tasks/check_updates.py
+    cli_check_updates 0  ✅  PASSED  
+
+httpie/manager/tasks/export_args.py
+    cli_export_args 2  ✅  PASSED  
+
+httpie/manager/tasks/plugins.py
+    PluginInstaller::__init__ 0  ✅  PASSED  
+    PluginInstaller::install 0  ✅  PASSED  
+    PluginInstaller::setup_plugins_dir 1  ✅  PASSED  
+    cli_plugins 1  ✅  PASSED  
+    PluginInstaller::fail 2  ✅  PASSED  
+    PluginInstaller::uninstall 2  ✅  PASSED  
+    PluginInstaller::upgrade 2  ✅  PASSED  
+    PluginInstaller::run 3  ✅  PASSED  
+    PluginInstaller::_uninstall 6  ✅  PASSED  
+    PluginInstaller::list 7  ✅  PASSED  
+    PluginInstaller::_install 13  ✅  PASSED  
+    PluginInstaller::_clear_metadata 14  ✅  PASSED  
+
+httpie/manager/tasks/sessions.py
+    cli_upgrade_session 0  ✅  PASSED  
+    cli_upgrade_all_sessions 3  ✅  PASSED  
+    upgrade_session 3  ✅  PASSED  
+    cli_sessions 4  ✅  PASSED  
+
+httpie/models.py
+    HTTPMessage::__init__ 0  ✅  PASSED  
+    HTTPMessage::encoding 0  ✅  PASSED  
+    HTTPMessage::headers 0  ✅  PASSED  
+    HTTPMessage::iter_body 0  ✅  PASSED  
+    HTTPMessage::iter_lines 0  ✅  PASSED  
+    HTTPMessage::metadata 0  ✅  PASSED  
+    HTTPRequest::iter_body 0  ✅  PASSED  
+    HTTPRequest::iter_lines 0  ✅  PASSED  
+    HTTPResponse::headers 0  ✅  PASSED  
+    HTTPResponse::iter_body 0  ✅  PASSED  
+    HTTPResponse::iter_lines 0  ✅  PASSED  
+    HTTPResponse::metadata 0  ✅  PASSED  
+    OutputOptions::from_message 0  ✅  PASSED  
+    HTTPMessage::content_type 1  ✅  PASSED  
+    OutputOptions::any 1  ✅  PASSED  
+    HTTPRequest::body 2  ✅  PASSED  
+    infer_requests_message_kind 3  ✅  PASSED  
+    HTTPResponse::version 4  ✅  PASSED  
+    HTTPRequest::headers 5  ✅  PASSED  
+
+httpie/output/formatters/colors.py
+    ColorFormatter::format_headers 0  ✅  PASSED  
+    ColorFormatter::format_metadata 0  ✅  PASSED  
+    ColorFormatter::get_lexer_for_body 0  ✅  PASSED  
+    get_available_styles 0  ✅  PASSED  
+    ColorFormatter::format_body 1  ✅  PASSED  
+    ColorFormatter::get_style_class 1  ✅  PASSED  
+    make_style 1  ✅  PASSED  
+    make_styles 1  ✅  PASSED  
+    ColorFormatter::get_formatters 2  ✅  PASSED  
+    ColorFormatter::__init__ 4  ✅  PASSED  
+    get_lexer 19  ❌  FAILED  
+
+httpie/output/formatters/headers.py
+    HeadersFormatter::__init__ 0  ✅  PASSED  
+    HeadersFormatter::format_headers 0  ✅  PASSED  
+
+httpie/output/formatters/json.py
+    JSONFormatter::__init__ 0  ✅  PASSED  
+    JSONFormatter::format_body 5  ✅  PASSED  
+
+httpie/output/formatters/xml.py
+    XMLFormatter::__init__ 0  ✅  PASSED  
+    parse_xml 0  ✅  PASSED  
+    parse_declaration 3  ✅  PASSED  
+    XMLFormatter::format_body 4  ✅  PASSED  
+    pretty_xml 5  ✅  PASSED  
+
+httpie/output/lexers/common.py
+    precise 3  ✅  PASSED  
+
+httpie/output/lexers/http.py
+    request_method 0  ✅  PASSED  
+    http_response_type 1  ✅  PASSED  
+
+httpie/output/lexers/metadata.py
+    speed_based_token 5  ✅  PASSED  
+
+httpie/output/models.py
+    ProcessingOptions::from_raw_args 0  ✅  PASSED  
+    ProcessingOptions::show_traceback 1  ✅  PASSED  
+    ProcessingOptions::get_prettify 4  ✅  PASSED  
+
+httpie/output/processing.py
+    Formatting::format_headers 1  ✅  PASSED  
+    Formatting::format_metadata 1  ✅  PASSED  
+    is_valid_mime 1  ✅  PASSED  
+    Formatting::format_body 3  ✅  PASSED  
+    Conversion::get_converter 6  ✅  PASSED  
+    Formatting::__init__ 6  ✅  PASSED  
+
+httpie/output/streams.py
+    BaseStream::__init__ 0  ✅  PASSED  
+    BaseStream::get_headers 0  ✅  PASSED  
+    BaseStream::get_metadata 0  ✅  PASSED  
+    BaseStream::iter_body 0  ✅  PASSED  
+    EncodedStream::decode_chunk 0  ✅  PASSED  
+    EncodedStream::encoding 0  ✅  PASSED  
+    PrettyStream::__init__ 0  ✅  PASSED  
+    PrettyStream::get_headers 0  ✅  PASSED  
+    PrettyStream::get_metadata 0  ✅  PASSED  
+    RawStream::__init__ 0  ✅  PASSED  
+    RawStream::iter_body 0  ✅  PASSED  
+    PrettyStream::process_body 1  ✅  PASSED  
+    EncodedStream::encoding 3  ✅  PASSED  
+    EncodedStream::iter_body 3  ✅  PASSED  
+    EncodedStream::__init__ 6  ✅  PASSED  
+    BufferedPrettyStream::iter_body 8  ✅  PASSED  
+    BaseStream::__iter__ 15  ✅  PASSED  
+    PrettyStream::iter_body 15  ✅  PASSED  
+
+httpie/output/ui/man_pages.py
+    display_for 0  ✅  PASSED  
+    is_available 4  ✅  PASSED  
+
+httpie/output/ui/palette.py
+    boldify 0  ✅  PASSED  
+    GenericColor::apply_style 2  ✅  PASSED  
+    ColorString::__or__ 4  ✅  PASSED  
+    get_color 4  ✅  PASSED  
+
+httpie/output/ui/rich_help.py
+    unpack_argument 5  ✅  PASSED  
+    to_usage 15  ✅  PASSED  
+    to_help_message 21  ❌  FAILED  
+
+httpie/output/ui/rich_palette.py
+    _GenericColorCaster::__getitem__ 0  ✅  PASSED  
+    _GenericColorCaster::get 0  ✅  PASSED  
+    _GenericColorCaster::_translate 2  ✅  PASSED  
+    _make_rich_color_theme 6  ✅  PASSED  
+
+httpie/output/ui/rich_progress.py
+    BaseDisplay::console 0  ✅  PASSED  
+    BaseDisplay::start 0  ✅  PASSED  
+    BaseDisplay::stop 0  ✅  PASSED  
+    BaseDisplay::update 0  ✅  PASSED  
+    ProgressDisplay::start 0  ✅  PASSED  
+    ProgressDisplay::update 0  ✅  PASSED  
+    StatusDisplay::start 0  ✅  PASSED  
+    StatusDisplay::update 0  ✅  PASSED  
+    ProgressDisplay::stop 1  ✅  PASSED  
+    StatusDisplay::stop 1  ✅  PASSED  
+    BaseDisplay::_print_summary 4  ✅  PASSED  
+
+httpie/output/ui/rich_utils.py
+    enable_highlighter 0  ✅  PASSED  
+    render_as_string 0  ✅  PASSED  
+
+httpie/output/utils.py
+    parse_prefixed_json 1  ✅  PASSED  
+    load_prefixed_json 2  ✅  PASSED  
+
+httpie/output/writer.py
+    write_raw_data 2  ✅  PASSED  
+    build_output_stream_for_message 3  ✅  PASSED  
+    write_stream 4  ✅  PASSED  
+    write_stream_with_colors_win 6  ✅  PASSED  
+    write_message 10  ✅  PASSED  
+    get_stream_type_and_kwargs 16  ❌  FAILED  
+
+httpie/plugins/base.py
+    AuthPlugin::get_auth 0  ✅  PASSED  
+    ConverterPlugin::__init__ 0  ✅  PASSED  
+    ConverterPlugin::convert 0  ✅  PASSED  
+    ConverterPlugin::supports 0  ✅  PASSED  
+    FormatterPlugin::__init__ 0  ✅  PASSED  
+    FormatterPlugin::format_body 0  ✅  PASSED  
+    FormatterPlugin::format_headers 0  ✅  PASSED  
+    FormatterPlugin::format_metadata 0  ✅  PASSED  
+    TransportPlugin::get_adapter 0  ✅  PASSED  
+
+httpie/plugins/builtin.py
+    BasicAuthPlugin::get_auth 0  ✅  PASSED  
+    BearerAuthPlugin::get_auth 0  ✅  PASSED  
+    DigestAuthPlugin::get_auth 0  ✅  PASSED  
+    HTTPBasicAuth::__call__ 0  ✅  PASSED  
+    HTTPBasicAuth::make_header 0  ✅  PASSED  
+    HTTPBearerAuth::__call__ 0  ✅  PASSED  
+    HTTPBearerAuth::__init__ 0  ✅  PASSED  
+
+httpie/plugins/manager.py
+    PluginManager::__repr__ 0  ✅  PASSED  
+    PluginManager::__str__ 0  ✅  PASSED  
+    PluginManager::filter 0  ✅  PASSED  
+    PluginManager::get_auth_plugin 0  ✅  PASSED  
+    PluginManager::get_auth_plugin_mapping 0  ✅  PASSED  
+    PluginManager::get_auth_plugins 0  ✅  PASSED  
+    PluginManager::get_converters 0  ✅  PASSED  
+    PluginManager::get_formatters 0  ✅  PASSED  
+    PluginManager::get_formatters_grouped 0  ✅  PASSED  
+    PluginManager::get_transport_plugins 0  ✅  PASSED  
+    PluginManager::unregister 0  ✅  PASSED  
+    PluginManager::iter_entry_points 1  ✅  PASSED  
+    PluginManager::register 1  ✅  PASSED  
+    _load_directories 1  ✅  PASSED  
+    enable_plugins 2  ✅  PASSED  
+    PluginManager::load_installed_plugins 3  ✅  PASSED  
+
+httpie/sessions.py
+    Session::__init__ 0  ✅  PASSED  
+    Session::auth 0  ✅  PASSED  
+    Session::cookies 0  ✅  PASSED  
+    Session::cookies 0  ✅  PASSED  
+    Session::headers 0  ✅  PASSED  
+    Session::is_anonymous 0  ✅  PASSED  
+    is_anonymous_session 0  ✅  PASSED  
+    is_session_ignored_header 0  ✅  PASSED  
+    materialize_cookies 0  ✅  PASSED  
+    materialize_headers 0  ✅  PASSED  
+    session_hostname_to_dirname 0  ✅  PASSED  
+    strip_port 0  ✅  PASSED  
+    Session::post_process_data 1  ✅  PASSED  
+    Session::remove_cookies 1  ✅  PASSED  
+    Session::warn_legacy_usage 1  ✅  PASSED  
+    materialize_cookie 2  ✅  PASSED  
+    Session::_add_cookies 3  ✅  PASSED  
+    Session::_store_cookie_header 3  ✅  PASSED  
+    Session::update_headers 3  ✅  PASSED  
+    Session::pre_process_data 4  ✅  PASSED  
+    get_httpie_session 4  ✅  PASSED  
+    Session::auth 6  ✅  PASSED  
+    Session::_compute_new_headers 12  ✅  PASSED  
+
+httpie/ssl_.py
+    HTTPieCertificate::to_raw_cert 0  ✅  PASSED  
+    HTTPieHTTPSAdapter::__init__ 0  ✅  PASSED  
+    HTTPieHTTPSAdapter::get_default_ciphers_names 0  ✅  PASSED  
+    HTTPieHTTPSAdapter::init_poolmanager 0  ✅  PASSED  
+    HTTPieHTTPSAdapter::proxy_manager_for 0  ✅  PASSED  
+    HTTPieHTTPSAdapter::_create_ssl_context 1  ✅  PASSED  
+    HTTPieHTTPSAdapter::cert_verify 1  ✅  PASSED  
+    _is_key_file_encrypted 3  ✅  PASSED  
+
+httpie/status.py
+    http_status_to_exit_status 5  ✅  PASSED  
+
+httpie/uploads.py
+    ChunkedMultipartUploadStream::__init__ 0  ✅  PASSED  
+    ChunkedStream::__iter__ 0  ✅  PASSED  
+    ChunkedUploadStream::__init__ 0  ✅  PASSED  
+    _wrap_function_with_callback 0  ✅  PASSED  
+    as_bytes 2  ✅  PASSED  
+    is_stdin 2  ✅  PASSED  
+    ChunkedUploadStream::__iter__ 3  ✅  PASSED  
+    _read_file_with_selectors 3  ✅  PASSED  
+    get_multipart_data_and_content_type 4  ✅  PASSED  
+    observe_stdin_for_data_thread 4  ✅  PASSED  
+    ChunkedMultipartUploadStream::__iter__ 5  ✅  PASSED  
+    compress_request 5  ✅  PASSED  
+    prepare_request_body 10  ✅  PASSED  
+    _prepare_file_for_upload 12  ✅  PASSED  
+
+httpie/utils.py
+    ExplicitNullAuth::__call__ 0  ✅  PASSED  
+    JsonDictPreservingDuplicateKeys::__init__ 0  ✅  PASSED  
+    JsonDictPreservingDuplicateKeys::items 0  ✅  PASSED  
+    as_site 0  ✅  PASSED  
+    get_content_type 0  ✅  PASSED  
+    load_json_preserve_order_and_dupe_keys 0  ✅  PASSED  
+    repr_dict 0  ✅  PASSED  
+    url_as_host 0  ✅  PASSED  
+    JsonDictPreservingDuplicateKeys::_ensure_items_used 1  ✅  PASSED  
+    open_with_lockfile 1  ✅  PASSED  
+    split_cookies 1  ✅  PASSED  
+    get_expired_cookies 2  ✅  PASSED  
+    unwrap_context 3  ✅  PASSED  
+    get_site_paths 4  ✅  PASSED  
+    humanize_bytes 4  ✅  PASSED  
+    split_iterable 4  ✅  PASSED  
+    is_version_greater 5  ✅  PASSED  
+    _max_age_to_expires 6  ✅  PASSED  
+    parse_content_type_header 6  ✅  PASSED  
+────────────────────────── 🎉 Analysis completed! 🎉 ───────────────────────────
