@@ -288,6 +288,12 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
             orig=SEPARATOR_CREDENTIALS.join([key, value]),
         )
 
+    def _auth_from_url(self, url):
+        """Credentials from http://username:password@hostname/, or None."""
+        if url.username is None:
+            return None
+        return self._make_credentials(url.username, url.password or '')
+
     def _process_auth(self):
         # TODO: refactor & simplify this method.
         self.args.auth_plugin = None
@@ -296,10 +302,7 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
         url = urlsplit(self.args.url)
 
         if self.args.auth is None and not auth_type_set:
-            if url.username is not None:
-                # Handle http://username:password@hostname/
-                self.args.auth = self._make_credentials(
-                    url.username, url.password or '')
+            self.args.auth = self._auth_from_url(url)
 
         if self.args.auth is not None or auth_type_set:
             if not self.args.auth_type:
