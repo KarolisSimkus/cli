@@ -28,14 +28,17 @@ from .internal.update_warnings import check_updates
 from .internal.daemon_runner import is_daemon_mode, run_daemon_task
 
 
-# noinspection PyDefaultArgument
 def raw_main(
     parser: argparse.ArgumentParser,
     main_program: Callable[[argparse.Namespace, Environment], ExitStatus],
-    args: List[Union[str, bytes]] = sys.argv,
-    env: Environment = Environment(),
+    args: Optional[List[Union[str, bytes]]] = None,
+    env: Optional[Environment] = None,
     use_default_options: bool = True,
 ) -> ExitStatus:
+    if args is None:
+        args = sys.argv
+    if env is None:
+        env = Environment()
     program_name, *args = args
     env.program_name = os.path.basename(program_name)
     args = decode_raw_args(args, env.stdin_encoding)
