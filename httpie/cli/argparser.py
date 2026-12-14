@@ -279,6 +279,15 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
         ):
             self.args.cert_key_pass.prompt_password(self.args.cert_key)
 
+    @staticmethod
+    def _make_credentials(key, value):
+        return AuthCredentials(
+            key=key,
+            value=value,
+            sep=SEPARATOR_CREDENTIALS,
+            orig=SEPARATOR_CREDENTIALS.join([key, value]),
+        )
+
     def _process_auth(self):
         # TODO: refactor & simplify this method.
         self.args.auth_plugin = None
@@ -289,14 +298,8 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
         if self.args.auth is None and not auth_type_set:
             if url.username is not None:
                 # Handle http://username:password@hostname/
-                username = url.username
-                password = url.password or ''
-                self.args.auth = AuthCredentials(
-                    key=username,
-                    value=password,
-                    sep=SEPARATOR_CREDENTIALS,
-                    orig=SEPARATOR_CREDENTIALS.join([username, password])
-                )
+                self.args.auth = self._make_credentials(
+                    url.username, url.password or '')
 
         if self.args.auth is not None or auth_type_set:
             if not self.args.auth_type:
@@ -309,12 +312,7 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
                 # Only host needed, so it’s OK URL not finalized.
                 netrc_credentials = get_netrc_auth(self.args.url)
                 if netrc_credentials:
-                    self.args.auth = AuthCredentials(
-                        key=netrc_credentials[0],
-                        value=netrc_credentials[1],
-                        sep=SEPARATOR_CREDENTIALS,
-                        orig=SEPARATOR_CREDENTIALS.join(netrc_credentials)
-                    )
+                    self.args.auth = self._make_credentials(*netrc_credentials)
 
             if plugin.auth_require and self.args.auth is None:
                 self.error('--auth required')
