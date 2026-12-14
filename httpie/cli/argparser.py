@@ -324,10 +324,35 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
             credentials.prompt_password(url.netloc)
         return credentials
 
+    def _configure_auth_plugin(self, url):
+        """Pick the auth plugin and let it build the final auth object."""
+        if not self.args.auth_type:
+            default_auth_plugin = plugin_manager.get_auth_plugins()[0]
+            self.args.auth_type = default_auth_plugin.auth_type
+        plugin = plugin_manager.get_auth_plugin(self.args.auth_type)()
+
+        self.args.auth = self._auth_from_netrc(plugin)
+
+        if plugin.auth_require and self.args.auth is None:
+            self.error('--auth required')
+
+        plugin.raw_auth = self.args.auth
+        self.args.auth_plugin = plugin
+
+        if self.args.auth is None or not plugin.auth_parse:
+            self.args.auth = plugin.get_auth()
+            return
+
+        credentials = self._parse_credentials(url, plugin)
+        if credentials.key and credentials.value:
+            plugin.raw_auth = credentials.key + ":" + credentials.value
+        self.args.auth = plugin.get_auth(
+            username=credentials.key,
+            password=credentials.value,
+        )
+
     def _process_auth(self):
-        # TODO: refactor & simplify this method.
         self.args.auth_plugin = None
-        default_auth_plugin = plugin_manager.get_auth_plugins()[0]
         auth_type_set = self.args.auth_type is not None
         url = urlsplit(self.args.url)
 
@@ -335,30 +360,8 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
             self.args.auth = self._auth_from_url(url)
 
         if self.args.auth is not None or auth_type_set:
-            if not self.args.auth_type:
-                self.args.auth_type = default_auth_plugin.auth_type
-            plugin = plugin_manager.get_auth_plugin(self.args.auth_type)()
+            self._configure_auth_plugin(url)
 
-            self.args.auth = self._auth_from_netrc(plugin)
-
-            if plugin.auth_require and self.args.auth is None:
-                self.error('--auth required')
-
-            plugin.raw_auth = self.args.auth
-            self.args.auth_plugin = plugin
-
-            if self.args.auth is None or not plugin.auth_parse:
-                self.args.auth = plugin.get_auth()
-            else:
-                credentials = self._parse_credentials(url, plugin)
-
-                if (credentials.key and credentials.value):
-                    plugin.raw_auth = credentials.key + ":" + credentials.value
-
-                self.args.auth = plugin.get_auth(
-                    username=credentials.key,
-                    password=credentials.value,
-                )
         if not self.args.auth and self.args.ignore_netrc:
             # Set a no-op auth to force requests to ignore .netrc
             # <https://github.com/psf/requests/issues/2773#issuecomment-174312831>
