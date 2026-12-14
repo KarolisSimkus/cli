@@ -1,4 +1,4 @@
-from typing import Iterator
+from typing import Iterator, NoReturn
 
 from .errors import NestedJSONSyntaxError
 from .tokens import (
@@ -189,5 +189,5 @@ def check_escaped_int(value: str) -> str:
         return value[1:]
 
 
-def assert_cant_happen():
+def assert_cant_happen() -> NoReturn:
     raise ValueError('Unexpected value')
