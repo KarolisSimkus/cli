@@ -1,0 +1,196 @@
+==================================================================
+$ http --debug
+------------------------------------------------------------------
+HTTPie 3.2.4
+Requests 2.34.2
+Pygments 2.21.0
+Python 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+/home/karolis/projects/cli/.venv/bin/python
+Linux 6.18.58.1-microsoft-standard-WSL2
+
+<Environment {'apply_warnings_filter': <function Environment.apply_warnings_filter at 0xADDR>,
+ 'args': Namespace(),
+ 'as_silent': <function Environment.as_silent at 0xADDR>,
+ 'colors': 256,
+ 'config': {'default_options': []},
+ 'config_dir': PosixPath('$TMP/config'),
+ 'devnull': <property object at 0xADDR>,
+ 'is_windows': False,
+ 'log_error': <function Environment.log_error at 0xADDR>,
+ 'program_name': 'http',
+ 'quiet': 0,
+ 'rich_console': <functools.cached_property object at 0xADDR>,
+ 'rich_error_console': <functools.cached_property object at 0xADDR>,
+ 'show_displays': True,
+ 'stderr': <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>,
+ 'stderr_isatty': False,
+ 'stdin': <_io.TextIOWrapper name='<stdin>' mode='r' encoding='utf-8'>,
+ 'stdin_encoding': 'utf-8',
+ 'stdin_isatty': False,
+ 'stdout': <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>,
+ 'stdout_encoding': 'utf-8',
+ 'stdout_isatty': False}>
+
+<PluginManager {'adapters': [],
+ 'auth': [<class 'httpie.plugins.builtin.BasicAuthPlugin'>,
+          <class 'httpie.plugins.builtin.DigestAuthPlugin'>,
+          <class 'httpie.plugins.builtin.BearerAuthPlugin'>],
+ 'converters': [],
+ 'formatters': [<class 'httpie.output.formatters.headers.HeadersFormatter'>,
+                <class 'httpie.output.formatters.json.JSONFormatter'>,
+                <class 'httpie.output.formatters.xml.XMLFormatter'>,
+                <class 'httpie.output.formatters.colors.ColorFormatter'>]}>
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --debug --offline pie.dev/get
+------------------------------------------------------------------
+HTTPie 3.2.4
+Requests 2.34.2
+Pygments 2.21.0
+Python 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+/home/karolis/projects/cli/.venv/bin/python
+Linux 6.18.58.1-microsoft-standard-WSL2
+
+<Environment {'apply_warnings_filter': <function Environment.apply_warnings_filter at 0xADDR>,
+ 'args': Namespace(),
+ 'as_silent': <function Environment.as_silent at 0xADDR>,
+ 'colors': 256,
+ 'config': {'default_options': []},
+ 'config_dir': PosixPath('$TMP/config'),
+ 'devnull': <property object at 0xADDR>,
+ 'is_windows': False,
+ 'log_error': <function Environment.log_error at 0xADDR>,
+ 'program_name': 'http',
+ 'quiet': 0,
+ 'rich_console': <functools.cached_property object at 0xADDR>,
+ 'rich_error_console': <functools.cached_property object at 0xADDR>,
+ 'show_displays': True,
+ 'stderr': <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>,
+ 'stderr_isatty': False,
+ 'stdin': <_io.TextIOWrapper name='<stdin>' mode='r' encoding='utf-8'>,
+ 'stdin_encoding': 'utf-8',
+ 'stdin_isatty': False,
+ 'stdout': <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>,
+ 'stdout_encoding': 'utf-8',
+ 'stdout_isatty': False}>
+
+<PluginManager {'adapters': [],
+ 'auth': [<class 'httpie.plugins.builtin.BasicAuthPlugin'>,
+          <class 'httpie.plugins.builtin.DigestAuthPlugin'>,
+          <class 'httpie.plugins.builtin.BearerAuthPlugin'>],
+ 'converters': [],
+ 'formatters': [<class 'httpie.output.formatters.headers.HeadersFormatter'>,
+                <class 'httpie.output.formatters.json.JSONFormatter'>,
+                <class 'httpie.output.formatters.xml.XMLFormatter'>,
+                <class 'httpie.output.formatters.colors.ColorFormatter'>]}>
+
+>>> requests.request(**{'auth': None,
+ 'data': RequestJSONDataDict(),
+ 'headers': <HTTPHeadersDict('User-Agent': b'HTTPie/3.2.4')>,
+ 'method': 'get',
+ 'params': <generator object MultiValueOrderedDict.items at 0xADDR>,
+ 'url': 'http://pie.dev/get'})
+
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline pie.dev/post a[b]=1
+------------------------------------------------------------------
+POST /post HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Connection: keep-alive
+Content-Length: 17
+User-Agent: HTTPie/3.2.4
+Accept: application/json, */*;q=0.5
+Content-Type: application/json
+Host: pie.dev
+
+{"a": {"b": "1"}}[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline pie.dev/post a[b=1
+------------------------------------------------------------------
+HTTPie Syntax Error: Expecting ']'
+a[b
+   ^
+[exit code: 1]
+==================================================================
+$ http --ignore-stdin --offline --no-such-option pie.dev/get
+------------------------------------------------------------------
+usage:
+    http [METHOD] URL [REQUEST_ITEM ...]
+
+error:
+    unrecognized arguments: --no-such-option
+
+for more information:
+    run 'http --help' or visit https://httpie.io/docs/cli
+
+[exit code: 1]
+==================================================================
+$ http --ignore-stdin --offline --version
+------------------------------------------------------------------
+3.2.4
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --timeout=5 http://nonexistent.invalid/
+------------------------------------------------------------------
+
+http: error: gaierror: [Errno -2] Name or service not known
+Couldn’t resolve the given hostname. Please check the URL and try again.
+
+
+[exit code: 1]
+==================================================================
+$ http --ignore-stdin --timeout=5 http://127.0.0.1:1/
+------------------------------------------------------------------
+
+http: error: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=1): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=1): Failed to establish a new connection: [Errno 111] Connection refused")) while doing a GET request to URL: http://127.0.0.1:1/
+
+
+[exit code: 1]
+==================================================================
+$ http --ignore-stdin --offline --download --output /nonexistent/dir/file pie.dev/get
+------------------------------------------------------------------
+usage:
+    http -o/--output [METHOD] URL [REQUEST_ITEM ...]
+
+error:
+    argument --output/-o: can't open '/nonexistent/dir/file': [Errno 2] No such file or directory: 
+'/nonexistent/dir/file'
+
+for more information:
+    run 'http --help' or visit https://httpie.io/docs/cli
+
+[exit code: 1]
+==================================================================
+$ http --ignore-stdin pie.dev/post a=1
+------------------------------------------------------------------
+POST /post HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Content-Length: 3
+User-Agent: HTTPie/3.2.4
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: pie.dev
+
+a=1[exit code: 0]
+==================================================================
+$ http --ignore-stdin --no-form pie.dev/post a=1
+------------------------------------------------------------------
+POST /post HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Connection: keep-alive
+Content-Length: 10
+User-Agent: HTTPie/3.2.4
+Accept: application/json, */*;q=0.5
+Content-Type: application/json
+Host: pie.dev
+
+{"a": "1"}[exit code: 0]

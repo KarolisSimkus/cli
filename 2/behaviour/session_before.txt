@@ -1,0 +1,198 @@
+==================================================================
+$ http --ignore-stdin --offline --session=$TMP/session.json pie.dev/get Cookie:a=1; b=2 User-Agent:HTTPie/0.0 If-Match:x Content-Type:text/plain X-Foo:bar X-Bytes:caf
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Cookie: a=1; b=2
+User-Agent: HTTPie/0.0
+If-Match: x
+Content-Type: text/plain
+X-Foo: bar
+X-Bytes: caf
+Host: pie.dev
+
+[exit code: 0]
+--- session file ---
+{
+    "__meta__": {
+        "about": "HTTPie session file",
+        "help": "https://httpie.io/docs#sessions",
+        "httpie": "3.2.4"
+    },
+    "auth": {
+        "password": null,
+        "type": null,
+        "username": null
+    },
+    "cookies": [
+        {
+            "domain": "",
+            "expires": null,
+            "name": "a",
+            "path": "/",
+            "secure": false,
+            "value": "1"
+        },
+        {
+            "domain": "",
+            "expires": null,
+            "name": "b",
+            "path": "/",
+            "secure": false,
+            "value": "2"
+        }
+    ],
+    "headers": [
+        {
+            "name": "X-Foo",
+            "value": "bar"
+        },
+        {
+            "name": "X-Bytes",
+            "value": "caf"
+        }
+    ]
+}
+
+==================================================================
+$ http --ignore-stdin --offline --session=$TMP/session.json pie.dev/get User-Agent:Custom/1.0 X-Foo:baz Cookie:c=3
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Cookie: a=1; b=2; c=3
+User-Agent: Custom/1.0
+X-Foo: baz
+X-Bytes: caf
+Host: pie.dev
+
+[exit code: 0]
+--- session file ---
+{
+    "__meta__": {
+        "about": "HTTPie session file",
+        "help": "https://httpie.io/docs#sessions",
+        "httpie": "3.2.4"
+    },
+    "auth": {
+        "password": null,
+        "type": null,
+        "username": null
+    },
+    "cookies": [
+        {
+            "domain": "",
+            "expires": null,
+            "name": "a",
+            "path": "/",
+            "secure": false,
+            "value": "1"
+        },
+        {
+            "domain": "",
+            "expires": null,
+            "name": "b",
+            "path": "/",
+            "secure": false,
+            "value": "2"
+        },
+        {
+            "domain": "",
+            "expires": null,
+            "name": "c",
+            "path": "/",
+            "secure": false,
+            "value": "3"
+        }
+    ],
+    "headers": [
+        {
+            "name": "User-Agent",
+            "value": "Custom/1.0"
+        },
+        {
+            "name": "X-Foo",
+            "value": "baz"
+        },
+        {
+            "name": "X-Bytes",
+            "value": "caf"
+        }
+    ]
+}
+
+==================================================================
+$ http --ignore-stdin --offline --session=$TMP/session.json pie.dev/get X-Foo: X-Empty;
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Cookie: a=1; b=2; c=3
+User-Agent: Custom/1.0
+X-Bytes: caf
+X-Empty: 
+Host: pie.dev
+
+[exit code: 0]
+--- session file ---
+{
+    "__meta__": {
+        "about": "HTTPie session file",
+        "help": "https://httpie.io/docs#sessions",
+        "httpie": "3.2.4"
+    },
+    "auth": {
+        "password": null,
+        "type": null,
+        "username": null
+    },
+    "cookies": [
+        {
+            "domain": "",
+            "expires": null,
+            "name": "a",
+            "path": "/",
+            "secure": false,
+            "value": "1"
+        },
+        {
+            "domain": "",
+            "expires": null,
+            "name": "b",
+            "path": "/",
+            "secure": false,
+            "value": "2"
+        },
+        {
+            "domain": "",
+            "expires": null,
+            "name": "c",
+            "path": "/",
+            "secure": false,
+            "value": "3"
+        }
+    ],
+    "headers": [
+        {
+            "name": "User-Agent",
+            "value": "Custom/1.0"
+        },
+        {
+            "name": "X-Bytes",
+            "value": "caf"
+        },
+        {
+            "name": "X-Empty",
+            "value": ""
+        },
+        {
+            "name": "X-Foo",
+            "value": "baz"
+        }
+    ]
+}
+

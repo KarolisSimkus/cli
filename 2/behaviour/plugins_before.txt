@@ -1,0 +1,38 @@
+==================================================================
+$ httpie cli plugins list
+------------------------------------------------------------------
+[exit code: 0]
+==================================================================
+$ httpie plugins list
+------------------------------------------------------------------
+[exit code: 0]
+==================================================================
+$ httpie cli plugins
+------------------------------------------------------------------
+usage: httpie [-h] [--debug] [--traceback] [--version] {cli,plugins} ...
+httpie: error: Please specify one of these: 'help', 'install', 'upgrade', 'uninstall', 'list'
+
+[exit code: 1]
+==================================================================
+$ httpie cli plugins uninstall httpie-not-installed-plugin
+------------------------------------------------------------------
+Can't uninstall 'httpie-not-installed-plugin': package is not installed
+[exit code: 1]
+==================================================================
+$ httpie cli plugins install $TMP/no-such-plugin-dir
+------------------------------------------------------------------
+Installing $TMP/no-such-plugin-dir...
+Can't install '$TMP/no-such-plugin-dir'
+[exit code: 1]
+==================================================================
+$ httpie cli plugins upgrade $TMP/no-such-plugin-dir
+------------------------------------------------------------------
+Upgrading $TMP/no-such-plugin-dir...
+Can't upgrade '$TMP/no-such-plugin-dir'
+[exit code: 1]
+==================================================================
+$ httpie cli plugins bogus-action
+------------------------------------------------------------------
+usage: httpie cli plugins [-h] {install,upgrade,uninstall,list} ...
+httpie cli plugins: error: argument cli_plugins_action: invalid choice: 'bogus-action' (choose from install, upgrade, uninstall, list)
+[exit code: 1]

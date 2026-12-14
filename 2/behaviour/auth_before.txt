@@ -1,0 +1,179 @@
+==================================================================
+$ http --ignore-stdin --offline -a user:pass pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic dXNlcjpwYXNz
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline http://user:pass@pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic dXNlcjpwYXNz
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline http://user@pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic dXNlcjo=
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline -A bearer -a TOKEN pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Bearer TOKEN
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline -A digest -a user:pass pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline -A basic pie.dev/get
+------------------------------------------------------------------
+usage:
+    http [METHOD] URL [REQUEST_ITEM ...]
+
+error:
+    --auth required
+
+for more information:
+    run 'http --help' or visit https://httpie.io/docs/cli
+
+[exit code: 1]
+==================================================================
+$ http --ignore-stdin --offline -A nosuchtype -a user:pass pie.dev/get
+------------------------------------------------------------------
+usage:
+    http -A/--auth-type {basic, digest, bearer} [METHOD] URL [REQUEST_ITEM ...]
+
+error:
+    argument --auth-type/-A: invalid choice: 'nosuchtype' (choose from basic, bearer, digest)
+
+for more information:
+    run 'http --help' or visit https://httpie.io/docs/cli
+
+[exit code: 1]
+==================================================================
+$ http --offline --ignore-stdin -a user pie.dev/get
+------------------------------------------------------------------
+usage:
+    http [METHOD] URL [REQUEST_ITEM ...]
+
+error:
+    Unable to prompt for passwords because --ignore-stdin is set.
+
+for more information:
+    run 'http --help' or visit https://httpie.io/docs/cli
+
+[exit code: 1]
+==================================================================
+$ http --offline --ignore-stdin -a user: pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic dXNlcjo=
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline --ignore-netrc pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic bmV0cmN1c2VyOm5ldHJjcGFzcw==
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline -A basic pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic bmV0cmN1c2VyOm5ldHJjcGFzcw==
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline --ignore-netrc pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
+==================================================================
+$ http --ignore-stdin --offline -a other:secret pie.dev/get
+------------------------------------------------------------------
+GET /get HTTP/1.1
+Accept-Encoding: gzip, deflate, br, zstd
+Accept: */*
+Connection: keep-alive
+Authorization: Basic b3RoZXI6c2VjcmV0
+User-Agent: HTTPie/3.2.4
+Host: pie.dev
+
+[exit code: 0]
