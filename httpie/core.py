@@ -30,7 +30,7 @@ from .internal.daemon_runner import is_daemon_mode, run_daemon_task
 
 def _exit_status_for_interruption(
     env: Environment,
-    exc: Union[KeyboardInterrupt, SystemExit],
+    exc,  # KeyboardInterrupt or SystemExit
 ) -> ExitStatus:
     """Exit status for Ctrl+C or for an argparse/program `sys.exit()`.
 
