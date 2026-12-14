@@ -205,6 +205,13 @@ class Session(BaseConfigDict):
 
         return data
 
+    def _store_cookie_header(self, value: str) -> None:
+        """Move the cookies of a `Cookie:` request header into the session cookie jar."""
+        for cookie_name, morsel in SimpleCookie(value).items():
+            if not morsel['path']:
+                morsel['path'] = DEFAULT_COOKIE_PATH
+            self.cookie_jar.set(cookie_name, morsel)
+
     def _compute_new_headers(self, request_headers: HTTPHeadersDict) -> HTTPHeadersDict:
         new_headers = HTTPHeadersDict()
         for name, value in request_headers.copy().items():
@@ -219,11 +226,7 @@ class Session(BaseConfigDict):
                 continue
 
             if name.lower() == 'cookie':
-                for cookie_name, morsel in SimpleCookie(value).items():
-                    if not morsel['path']:
-                        morsel['path'] = DEFAULT_COOKIE_PATH
-                    self.cookie_jar.set(cookie_name, morsel)
-
+                self._store_cookie_header(value)
                 request_headers.remove_item(name, original_value)
                 continue
 
