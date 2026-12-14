@@ -46,6 +46,38 @@ def _exit_status_for_interruption(
     return ExitStatus.SUCCESS
 
 
+def _log_generic_error(env: Environment, e, annotation=None) -> None:
+    """Log an unexpected error (with the failed request, if known)."""
+    msg = str(e)
+    if hasattr(e, 'request'):
+        request = e.request
+        if hasattr(request, 'url'):
+            msg = (
+                f'{msg} while doing a {request.method}'
+                f' request to URL: {request.url}'
+            )
+    if annotation:
+        msg += annotation
+    env.log_error(f'{type(e).__name__}: {msg}')
+
+
+def _explain_connection_error(exc):
+    """The exception to report for a ConnectionError and an optional hint.
+
+    DNS failures are reported as the underlying `socket.gaierror`.
+
+    """
+    original_exc = unwrap_context(exc)
+    if not isinstance(original_exc, socket.gaierror):
+        return exc, None
+    annotation = None
+    if original_exc.errno == socket.EAI_AGAIN:
+        annotation = '\nCouldn’t connect to a DNS server. Please check your connection and try again.'
+    elif original_exc.errno == socket.EAI_NONAME:
+        annotation = '\nCouldn’t resolve the given hostname. Please check the URL and try again.'
+    return original_exc, annotation
+
+
 def raw_main(
     parser: argparse.ArgumentParser,
     main_program: Callable[[argparse.Namespace, Environment], ExitStatus],
@@ -71,21 +103,6 @@ def raw_main(
 
     include_debug_info = '--debug' in args
     include_traceback = include_debug_info or '--traceback' in args
-
-    def handle_generic_error(e, annotation=None):
-        msg = str(e)
-        if hasattr(e, 'request'):
-            request = e.request
-            if hasattr(request, 'url'):
-                msg = (
-                    f'{msg} while doing a {request.method}'
-                    f' request to URL: {request.url}'
-                )
-        if annotation:
-            msg += annotation
-        env.log_error(f'{type(e).__name__}: {msg}')
-        if include_traceback:
-            raise
 
     if include_debug_info:
         print_debug_info(env)
@@ -129,22 +146,15 @@ def raw_main(
                 f' (--max-redirects={parsed_args.max_redirects}).'
             )
         except requests.exceptions.ConnectionError as exc:
-            annotation = None
-            original_exc = unwrap_context(exc)
-            if isinstance(original_exc, socket.gaierror):
-                if original_exc.errno == socket.EAI_AGAIN:
-                    annotation = '\nCouldn’t connect to a DNS server. Please check your connection and try again.'
-                elif original_exc.errno == socket.EAI_NONAME:
-                    annotation = '\nCouldn’t resolve the given hostname. Please check the URL and try again.'
-                propagated_exc = original_exc
-            else:
-                propagated_exc = exc
-
-            handle_generic_error(propagated_exc, annotation=annotation)
+            _log_generic_error(env, *_explain_connection_error(exc))
+            if include_traceback:
+                raise
             exit_status = ExitStatus.ERROR
         except Exception as e:
             # TODO: Further distinction between expected and unexpected errors.
-            handle_generic_error(e)
+            _log_generic_error(env, e)
+            if include_traceback:
+                raise
             exit_status = ExitStatus.ERROR
 
     return exit_status
