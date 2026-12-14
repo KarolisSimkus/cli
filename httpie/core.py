@@ -28,6 +28,24 @@ from .internal.update_warnings import check_updates
 from .internal.daemon_runner import is_daemon_mode, run_daemon_task
 
 
+def _exit_status_for_interruption(
+    env: Environment,
+    exc: Union[KeyboardInterrupt, SystemExit],
+) -> ExitStatus:
+    """Exit status for Ctrl+C or for an argparse/program `sys.exit()`.
+
+    A `SystemExit` with a success code is not an error: nothing is printed.
+
+    """
+    if isinstance(exc, KeyboardInterrupt):
+        env.stderr.write('\n')
+        return ExitStatus.ERROR_CTRL_C
+    if exc.code != ExitStatus.SUCCESS:
+        env.stderr.write('\n')
+        return ExitStatus.ERROR
+    return ExitStatus.SUCCESS
+
+
 def raw_main(
     parser: argparse.ArgumentParser,
     main_program: Callable[[argparse.Namespace, Environment], ExitStatus],
@@ -86,17 +104,10 @@ def raw_main(
         if include_traceback:
             raise
         exit_status = ExitStatus.ERROR
-    except KeyboardInterrupt:
-        env.stderr.write('\n')
-        if include_traceback:
+    except (KeyboardInterrupt, SystemExit) as exc:
+        exit_status = _exit_status_for_interruption(env, exc)
+        if include_traceback and exit_status != ExitStatus.SUCCESS:
             raise
-        exit_status = ExitStatus.ERROR_CTRL_C
-    except SystemExit as e:
-        if e.code != ExitStatus.SUCCESS:
-            env.stderr.write('\n')
-            if include_traceback:
-                raise
-            exit_status = ExitStatus.ERROR
     else:
         check_updates(env)
         try:
@@ -104,17 +115,10 @@ def raw_main(
                 args=parsed_args,
                 env=env,
             )
-        except KeyboardInterrupt:
-            env.stderr.write('\n')
-            if include_traceback:
+        except (KeyboardInterrupt, SystemExit) as exc:
+            exit_status = _exit_status_for_interruption(env, exc)
+            if include_traceback and exit_status != ExitStatus.SUCCESS:
                 raise
-            exit_status = ExitStatus.ERROR_CTRL_C
-        except SystemExit as e:
-            if e.code != ExitStatus.SUCCESS:
-                env.stderr.write('\n')
-                if include_traceback:
-                    raise
-                exit_status = ExitStatus.ERROR
         except requests.Timeout:
             exit_status = ExitStatus.ERROR_TIMEOUT
             env.log_error(f'Request timed out ({parsed_args.timeout}s).')
