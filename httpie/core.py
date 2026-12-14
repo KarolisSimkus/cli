@@ -117,6 +117,19 @@ def _run_main_program(
         return ExitStatus.ERROR
 
 
+def _load_plugins_and_default_options(
+    env: Environment,
+    args: List[str],
+    use_default_options: bool,
+) -> List[str]:
+    """Load installed plugins; prepend the config's default options to `args`."""
+    plugin_manager.load_installed_plugins(env.config.plugins_dir)
+
+    if use_default_options and env.config.default_options:
+        return env.config.default_options + args
+    return args
+
+
 def raw_main(
     parser: argparse.ArgumentParser,
     main_program: Callable[[argparse.Namespace, Environment], ExitStatus],
@@ -135,10 +148,7 @@ def raw_main(
     if is_daemon_mode(args):
         return run_daemon_task(env, args)
 
-    plugin_manager.load_installed_plugins(env.config.plugins_dir)
-
-    if use_default_options and env.config.default_options:
-        args = env.config.default_options + args
+    args = _load_plugins_and_default_options(env, args, use_default_options)
 
     include_debug_info = '--debug' in args
     include_traceback = include_debug_info or '--traceback' in args
