@@ -306,6 +306,24 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
             return None
         return self._make_credentials(*netrc_credentials)
 
+    def _parse_credentials(self, url, plugin):
+        """Parsed credentials; prompts for the password when it is missing."""
+        if isinstance(self.args.auth, AuthCredentials):
+            # already parsed (from the URL or .netrc)
+            credentials = self.args.auth
+        else:
+            credentials = parse_auth(self.args.auth)
+
+        if not credentials.has_password() and plugin.prompt_password:
+            if self.args.ignore_stdin:
+                # Non-tty stdin read by now
+                self.error(
+                    'Unable to prompt for passwords because'
+                    ' --ignore-stdin is set.'
+                )
+            credentials.prompt_password(url.netloc)
+        return credentials
+
     def _process_auth(self):
         # TODO: refactor & simplify this method.
         self.args.auth_plugin = None
@@ -328,26 +346,11 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
 
             plugin.raw_auth = self.args.auth
             self.args.auth_plugin = plugin
-            already_parsed = isinstance(self.args.auth, AuthCredentials)
 
             if self.args.auth is None or not plugin.auth_parse:
                 self.args.auth = plugin.get_auth()
             else:
-                if already_parsed:
-                    # from the URL
-                    credentials = self.args.auth
-                else:
-                    credentials = parse_auth(self.args.auth)
-
-                if (not credentials.has_password()
-                        and plugin.prompt_password):
-                    if self.args.ignore_stdin:
-                        # Non-tty stdin read by now
-                        self.error(
-                            'Unable to prompt for passwords because'
-                            ' --ignore-stdin is set.'
-                        )
-                    credentials.prompt_password(url.netloc)
+                credentials = self._parse_credentials(url, plugin)
 
                 if (credentials.key and credentials.value):
                     plugin.raw_auth = credentials.key + ":" + credentials.value
