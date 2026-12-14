@@ -224,15 +224,17 @@ class PluginInstaller:
         if action is None:
             parser.error(missing_subcommand('plugins'))
 
+        handlers = {
+            'install': lambda: self.install(args.targets),
+            'upgrade': lambda: self.upgrade(args.targets),
+            'uninstall': lambda: self.uninstall(args.targets),
+            'list': self.list,
+        }
+        if action not in handlers:
+            parser.error(f'unknown plugins action: {action!r}')
+
         with enable_plugins(self.dir):
-            if action == 'install':
-                status = self.install(args.targets)
-            elif action == 'upgrade':
-                status = self.upgrade(args.targets)
-            elif action == 'uninstall':
-                status = self.uninstall(args.targets)
-            elif action == 'list':
-                status = self.list()
+            status = handlers[action]()
 
         return status or ExitStatus.SUCCESS
 
