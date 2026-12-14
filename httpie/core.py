@@ -78,6 +78,45 @@ def _explain_connection_error(exc):
     return original_exc, annotation
 
 
+def _run_main_program(
+    main_program: Callable[[argparse.Namespace, Environment], ExitStatus],
+    parsed_args: argparse.Namespace,
+    env: Environment,
+    include_traceback: bool,
+) -> ExitStatus:
+    """Run the program and turn the errors it raises into an exit status."""
+    try:
+        return main_program(
+            args=parsed_args,
+            env=env,
+        )
+    except (KeyboardInterrupt, SystemExit) as exc:
+        exit_status = _exit_status_for_interruption(env, exc)
+        if include_traceback and exit_status != ExitStatus.SUCCESS:
+            raise
+        return exit_status
+    except requests.Timeout:
+        env.log_error(f'Request timed out ({parsed_args.timeout}s).')
+        return ExitStatus.ERROR_TIMEOUT
+    except requests.TooManyRedirects:
+        env.log_error(
+            f'Too many redirects'
+            f' (--max-redirects={parsed_args.max_redirects}).'
+        )
+        return ExitStatus.ERROR_TOO_MANY_REDIRECTS
+    except requests.exceptions.ConnectionError as exc:
+        _log_generic_error(env, *_explain_connection_error(exc))
+        if include_traceback:
+            raise
+        return ExitStatus.ERROR
+    except Exception as e:
+        # TODO: Further distinction between expected and unexpected errors.
+        _log_generic_error(env, e)
+        if include_traceback:
+            raise
+        return ExitStatus.ERROR
+
+
 def raw_main(
     parser: argparse.ArgumentParser,
     main_program: Callable[[argparse.Namespace, Environment], ExitStatus],
@@ -109,8 +148,6 @@ def raw_main(
         if args == ['--debug']:
             return ExitStatus.SUCCESS
 
-    exit_status = ExitStatus.SUCCESS
-
     try:
         parsed_args = parser.parse_args(
             args=args,
@@ -120,44 +157,15 @@ def raw_main(
         env.stderr.write(str(exc) + "\n")
         if include_traceback:
             raise
-        exit_status = ExitStatus.ERROR
+        return ExitStatus.ERROR
     except (KeyboardInterrupt, SystemExit) as exc:
         exit_status = _exit_status_for_interruption(env, exc)
         if include_traceback and exit_status != ExitStatus.SUCCESS:
             raise
-    else:
-        check_updates(env)
-        try:
-            exit_status = main_program(
-                args=parsed_args,
-                env=env,
-            )
-        except (KeyboardInterrupt, SystemExit) as exc:
-            exit_status = _exit_status_for_interruption(env, exc)
-            if include_traceback and exit_status != ExitStatus.SUCCESS:
-                raise
-        except requests.Timeout:
-            exit_status = ExitStatus.ERROR_TIMEOUT
-            env.log_error(f'Request timed out ({parsed_args.timeout}s).')
-        except requests.TooManyRedirects:
-            exit_status = ExitStatus.ERROR_TOO_MANY_REDIRECTS
-            env.log_error(
-                f'Too many redirects'
-                f' (--max-redirects={parsed_args.max_redirects}).'
-            )
-        except requests.exceptions.ConnectionError as exc:
-            _log_generic_error(env, *_explain_connection_error(exc))
-            if include_traceback:
-                raise
-            exit_status = ExitStatus.ERROR
-        except Exception as e:
-            # TODO: Further distinction between expected and unexpected errors.
-            _log_generic_error(env, e)
-            if include_traceback:
-                raise
-            exit_status = ExitStatus.ERROR
+        return exit_status
 
-    return exit_status
+    check_updates(env)
+    return _run_main_program(main_program, parsed_args, env, include_traceback)
 
 
 def main(
